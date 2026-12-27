@@ -1455,3 +1455,85 @@ The output represents vocabulary logits for every sequence position.
 
 
 
+## 27/12/2026
+
+
+### 21. Complete GPT Model Initialization
+Initialized the integrated Transformer using:
+- Transformer layers: 6
+- Vocabulary size: 500
+- Context length (`block_size`): 8
+- Embedding dimension: 256
+- Batch size: 4
+- Compute device: CPU
+
+Created a fresh AdamW optimizer for the complete GPT model.
+
+**Total parameters: 4,992,500**
+
+Learned:
+- `model.parameters()` iterates over model parameters.
+- `numel()` returns the number of elements in a tensor.
+- `requires_grad` indicates whether a parameter participates in gradient computation.
+
+### 3. Forward Pass Through the Complete Transformer
+
+Tested the integrated model using training batches.
+
+Verified tensor dimensions:
+
+| Tensor | Shape |
+|---|---|
+| Input (`x`) | `[4, 8]` |
+| Target (`y`) | `[4, 8]` |
+| Model logits | `[4, 8, 500]` |
+
+Revisited the relationship between input tokens and shifted target tokens.
+
+The model receives `x` and predicts the corresponding next tokens in `y`.
+
+### 4. Baseline Model Evaluation
+
+Reused the previously implemented `estimate_loss()` function instead of creating another evaluation function.
+
+Evaluated 20 batches from each dataset before training.
+
+| Metric | Initial loss |
+|---|---:|
+| Training loss | 6.63441 |
+| Validation loss | 6.72243 |
+
+These values represent the baseline performance of the randomly initialized complete Transformer.
+
+### 5. Backpropagation and Optimization
+
+Performed the first complete training iteration using the GPT model.
+
+Reviewed the following operations:
+
+- `gpt.train()` — switches the model into training mode.
+- `optimizer.zero_grad()` — clears previously accumulated gradients.
+- Forward pass — produces logits from input token sequences.
+- Reshaping — converts logits from `[4, 8, 500]` to `[32, 500]` and targets from `[4, 8]` to `[32]`.
+- `CrossEntropyLoss` — measures prediction error.
+- `loss.backward()` — computes gradients using backpropagation.
+- `optimizer.step()` — updates model parameters using AdamW.
+
+**First training iteration:**
+
+Loss before parameter update: `6.185153961181641`
+
+Also inspected gradients in:
+- Token embedding weights.
+- Query projection weights of the first Transformer block.
+
+### 6. Important Concepts Reinforced
+
+1. Training and evaluation modes are different.
+2. `torch.no_grad()` should not wrap a normal training forward pass because backpropagation requires gradient tracking.
+3. PyTorch accumulates gradients, so `optimizer.zero_grad()` is necessary before each training iteration.
+4. `loss.backward()` calculates gradients, whereas `optimizer.step()` updates parameters.
+5. The loss calculated before an optimizer update does not automatically represent the updated model's loss.
+6. Training and validation datasets must remain separate.
+
+
