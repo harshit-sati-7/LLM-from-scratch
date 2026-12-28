@@ -1537,3 +1537,35 @@ Also inspected gradients in:
 6. Training and validation datasets must remain separate.
 
 
+## 28/12/2026
+
+### 1. GPT Training and Text Generation
+- Implemented an autoregressive text-generation function.
+- Applied temperature scaling, softmax and multinomial sampling.
+- Implemented a GPT training loop with periodic validation.
+- Added best-model saving and early stopping using validation loss.
+
+### 2. PyTorch Checkpointing
+- Learned the purpose of `.pt` files.
+- Understood `torch.save()` and `torch.load()`.
+- Learned the difference between `state_dict()` and a complete training checkpoint.
+- Implemented checkpoint saving with:
+  - Model state dictionary.
+  - Optimizer state dictionary.
+  - Current training iteration.
+  - Best validation loss.
+  - Patience counter.
+
+### 3. Resuming Training
+- Restored model and optimizer states.
+- Recovered training progress and early-stopping variables.
+- Learned how to resume iterations using `range(start_iteration, max_iterations)`.
+- Distinguished between the best-model checkpoint and the latest training checkpoint.
+
+### 4. Persistent Storage and Cloud Training
+- Mounted Google Drive in Google Colab.
+- Created a persistent checkpoint directory.
+- Stored `best_gpt.pt` and `check_point.pt` in Google Drive.
+- Updated checkpoint paths for future automatic saving.
+- Explored the Colab-to-Kaggle workflow for continuing training across platforms.
+
