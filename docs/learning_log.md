@@ -1569,3 +1569,78 @@ Also inspected gradients in:
 - Updated checkpoint paths for future automatic saving.
 - Explored the Colab-to-Kaggle workflow for continuing training across platforms.
 
+
+
+
+
+# 30/12/2026
+
+## 1. Context Length Expansion (64 → 128)
+
+- Increased the GPT context length from 64 to 128 tokens.
+- Updated the `GPTEmbedding` class to use the dynamic `block_size`.
+- Updated the `TransformerStack` initialization to use `block_size` instead of the hardcoded value 64.
+- Updated training and evaluation batch generation to use 128 tokens.
+- Updated generation context handling to support the larger context window.
+
+## 2. Checkpoint Management
+
+- Created separate checkpoint filenames for the CTX 128 experiment:
+  - `best_gptX128.pt`
+  - `check_pointX128.pt`
+- Preserved the original CTX 64 checkpoint files.
+- Reset the iteration counter and early-stopping patience for the new experiment.
+- Initialized a fresh AdamW optimizer after transferring model parameters.
+
+## 3. Transferring Pretrained Weights
+
+Implemented a reusable `transfer_state()` function to transfer learned parameters from the CTX 64 model into the CTX 128 model.
+
+Learned how to:
+- Load model parameters using `torch.load()` and `state_dict()`.
+- Compare parameter names between two models.
+- Compare tensor dimensions before copying.
+- Transfer matching parameters using `copy_()`.
+- Transfer overlapping positional embeddings.
+- Retain newly initialized positional embeddings for the additional context positions.
+- Use `torch.no_grad()` during manual parameter copying.
+- Load updated parameters using `load_state_dict()`.
+
+Also debugged the transfer function:
+- Corrected the positional embedding key from `pos_embedding.weight` to `pos_embeding.weight`.
+- Corrected the missing parentheses in `torch.no_grad()`.
+- Added the actual tensor-copying operations.
+- Tested the corrected transfer implementation.
+
+## 4. Training and Evaluation Results
+
+### CTX 64
+
+| Metric | Loss |
+|---|---:|
+| Training loss | 2.2926 |
+| Validation loss | 2.6412 |
+
+### CTX 128
+
+| Metric | Loss |
+|---|---:|
+| Training loss | 2.3999 |
+| Validation loss | 2.6625 |
+
+The CTX 128 experiment took approximately 40 minutes on CPU.
+
+Observation: Increasing context length did not produce an immediate improvement in validation loss. A larger context window does not automatically improve language generation.
+
+## 5. Text Generation Evaluation
+
+Tested generation using the CTX 128 model.
+
+Observed that the generated text still had:
+- Poor sentence formation.
+- Grammatical inconsistencies.
+- Limited semantic coherence.
+
+Concluded that reducing loss or increasing context length alone is insufficient to achieve meaningful language generation.
+
+Also just by increasing the context length from 64 to 128 the time of computation increased from 10 minutes to 50 minutes therefore a powerfull gpu is generally required for llm training and since gpt-3 model was having context length of 1024 which is far higher than my model and if i do so it does not gurentee to get result and it will almost take 10 hours in colab cpu.
