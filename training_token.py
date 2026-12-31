@@ -9,16 +9,19 @@ print("Reading...",flush=True)
 
 
 with open(r"data\splits\train_clean.txt","r",encoding="utf-8") as f:
-    data=f.read()
+    data1=f.read()
 
+with open(r"data\splits\hugging_clean.txt","r",encoding="utf-8") as f:
+    data2=f.read()
 
+data=data1 + "\n" + data2
 
+tok.train(data,5000)
 
-tok.train(data,500)
+print("Actual vocabulary size:", len(tok.vocab))
+print("Total merges:", len(tok.merges))
 
-
-
-tok.save("token_train.json")
+tok.save("token_train_5000.json")
 
 print("Training completed...")
 
