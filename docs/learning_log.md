@@ -1644,3 +1644,20 @@ Observed that the generated text still had:
 Concluded that reducing loss or increasing context length alone is insufficient to achieve meaningful language generation.
 
 Also just by increasing the context length from 64 to 128 the time of computation increased from 10 minutes to 50 minutes therefore a powerfull gpu is generally required for llm training and since gpt-3 model was having context length of 1024 which is far higher than my model and if i do so it does not gurentee to get result and it will almost take 10 hours in colab cpu.
+
+
+
+# Date-01/01/2027
+
+ Today i corrected  all the things like fixing vocab_size , training_data and validation data and also calculated the loss using the 5000 vocab_size took 1 hours for that but still the loss was greater than 3 and between 3.01-3.8  but the text generation was still poor .
+
+ Model is working fine but the grammar of model is still poorer than mine . 
+ 
+
+ Than i switched to the genrate_greedy function instead of multinomial by using the argmax method to only use the high probability function , as a result the text generation contains more meaningfull words but repeatation of same word so yeah there was no improvement there .
+
+
+ Now I will focus on the including more data and refining of tokens and more trainig as my model is trained for only 2000 to 3000 iteration
+
+ So let's meet after improvement and yeah now winter vacation is going to end of 1'st semester so i will probabily get less time on this but i will definitely complete it as soon as possible This may be new resolution of this year although i don't beleive much on this terminating motivation . I beleive only on decipline.
+ 
